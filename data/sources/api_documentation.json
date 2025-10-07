@@ -1,0 +1,37 @@
+{
+  "endpoints": {
+    "query": {
+      "path": "/api/query",
+      "method": "POST",
+      "description": "Submit a query to the AI assistant",
+      "parameters": {
+        "query": "string",
+        "sources": "array of strings",
+        "context": "object"
+      }
+    },
+    "sources": {
+      "path": "/api/sources",
+      "method": "GET",
+      "description": "List available data sources"
+    },
+    "analytics": {
+      "path": "/api/analytics",
+      "method": "GET",
+      "description": "Get usage analytics and metrics"
+    }
+  },
+  "models": {
+    "QueryRequest": {
+      "query": "string",
+      "sources": ["string"],
+      "context": "object"
+    },
+    "QueryResponse": {
+      "answer": "string",
+      "sources": ["string"],
+      "confidence": "float",
+      "metadata": "object"
+    }
+  }
+}
